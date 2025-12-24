@@ -1,0 +1,135 @@
+<style>
+.fs_learn_section-{{ section.id }} {
+  padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px;
+}
+
+@media only screen and (max-width: 768px) {
+  .fs_learn_section-{{ section.id }} {
+    padding: {{ section.settings.padding_top_mb }}px 0 {{ section.settings.padding_bottom_mb }}px;
+  }
+}
+</style>
+
+<section class="fs_learn_section fs_learn_section-{{ section.id }}">
+  <div class="container">
+    <div class="row">
+      <div class="col-12 col-md-6">
+        <div class="text_content">
+        <h2 class="fs_title">{{ section.settings.title }}</h2>
+          <div class="rte text">
+            {{ section.settings.text }}
+          </div>
+
+          {% if section.settings.button_label != blank %}
+            <a href="{{ section.settings.button_link }}" class="button_two">
+              {{ section.settings.button_label }}
+            </a>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="col-12 col-md-6">
+        <div class="box_content">
+            <div class="rte text">
+              {{ section.settings.list_text }}
+            </div>
+            <div class="rte list_content">
+              {{ section.settings.list_items }}
+            </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "FS Learn",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "title",
+      "label": "Section Title",
+      "default": "LEARN MORE ABOUT SUSTAINABLE PACKAGING"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Left Column Text",
+      "default": "<p>Feel caught between choosing sustainable and cost-effective packaging? With Starship, you don’t have to choose. We deliver scalable, smart, and high-end packaging solutions that help your cannabis brand grow.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button Label",
+      "default": "LEARN MORE"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "richtext",
+      "id": "list_text",
+      "label": "Right Column Intro Text",
+      "default": "<p>Our core line of sustainable packaging products includes custom and stock options of:</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "list_items",
+      "label": "Right Column List Items",
+      "default": "<ul><li>Mylar Bags</li><li>Preroll Tubes, Jars, and Containers</li><li>Glass Jars & Lids</li><li>Child Resistant Tins</li><li>Boxes</li></ul>"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 400,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 400,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mb",
+      "min": 0,
+      "max": 400,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding top mobile",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mb",
+      "min": 0,
+      "max": 400,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding bottom mobile",
+      "default": 60
+    }
+  ],
+  "presets": [
+    {
+      "name": "FS Learn"
+    }
+  ]
+}
+{% endschema %}

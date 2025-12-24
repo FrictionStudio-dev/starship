@@ -1,0 +1,110 @@
+<style>
+  .fs_icon_with_text_section-{{ section.id }}{
+      padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px;
+  }
+
+  @media only screen and (max-width: 768px){
+      .fs_icon_with_text_section-{{ section.id }}{
+          padding: {{ section.settings.padding_top | divided_by: 2 }}px 0 {{ section.settings.padding_bottom | divided_by: 2 }}px;
+      }
+  }
+</style>
+
+<!-- fs_icon_with_text section start -->
+<section class="fs_icon_with_text_section fs_icon_with_text_section-{{ section.id }} {{ section.settings.custom_classes }}">
+  <div class="container">
+    <h2 class="fs_heading">{{ section.settings.section_heading }}</h2>
+
+    <div class="row">
+      {% for block in section.blocks %}
+        <div class="col-12 col-lg-4 pf-ict-col">
+          <div class="fs_icon_with_text_card">
+            <div class="head">
+              {% render 'lazy-img', image: block.settings.icon, size: 'master', no_preview: true %}
+            </div>
+            <div class="body">
+              <h2 class="fs_title">{{ block.settings.title }}</h2>
+              <div class="rte text">
+                {{ block.settings.description }}
+              </div>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+<!-- fs_icon_with_text section end -->
+
+{% schema %}
+{
+  "name": "FS Icon With Text Section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "section_heading",
+      "label": "Section Heading",
+      "default": "Sustainable. Flexible. Reliable."
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 60
+    },
+    {
+      "type": "text",
+      "id": "custom_classes",
+      "label": "Custom classes"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "icon_card",
+      "name": "Icon Card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon Image"
+        },
+        {
+          "type": "richtext",
+          "id": "title",
+          "label": "Card Title"
+        },
+        {
+          "type": "richtext",
+          "id": "description",
+          "label": "Card Description",
+          "default": "<p>No greenwashing or markups here. Just high-quality, sustainable packaging at the best price.</p>"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "FS Icon With Text"
+    }
+  ]
+}
+{% endschema %}

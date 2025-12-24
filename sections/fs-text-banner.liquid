@@ -1,0 +1,91 @@
+<style>
+.fs_text_banner_section-{{ section.id }} {
+  padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px;
+}
+
+@media only screen and (max-width: 768px) {
+  .fs_text_banner_section-{{ section.id }} {
+    padding: {{ section.settings.padding_top_mb }}px 0 {{ section.settings.padding_bottom_mb }}px;
+  }
+}
+</style>
+
+<!-- fs_text_banner section start -->
+<section class="fs_text_banner_section fs_text_banner_section-{{ section.id }}">
+  <div class="container">
+      <h2 class="fs_title">
+        {{ section.settings.title }}
+      </h2>
+      <h2 class="fs_subtitle">
+        {{ section.settings.subtitle }}
+      </h2>
+  </div>
+</section>
+<!-- fs_text_banner section end -->
+
+{% schema %}
+{
+  "name": "FS Text Banner",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "title",
+      "label": "Title"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "subtitle",
+      "label": "Subtitle"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 400,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 400,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mb",
+      "min": 0,
+      "max": 400,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding top mobile",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mb",
+      "min": 0,
+      "max": 400,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding bottom mobile",
+      "default": 60
+    }
+  ],
+  "presets": [
+    {
+      "name": "FS Text Banner"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,109 @@
+<style>
+  .fs_subpiller_banner_section-{{ section.id }} {
+    padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px;
+  }
+
+  @media only screen and (max-width: 768px) {
+    .fs_subpiller_banner_section-{{ section.id }} {
+      padding: {{ section.settings.padding_top_mb }}px 0 {{ section.settings.padding_bottom_mb }}px;
+    }
+  }
+</style>
+
+<section class="fs_subpiller_banner_section fs_subpiller_banner_section-{{ section.id }}">
+  <div class="container">
+    <div class="content_wrapper">
+      <h1 class="fs_heading">{{ section.settings.heading }}</h1>
+
+      <div class="rte text">
+        {{ section.settings.text }}
+      </div>
+
+      {% if section.settings.button_label != blank %}
+        <a href="{{ section.settings.button_link }}" class="button_one">
+          {{ section.settings.button_label }}
+        </a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "FS Subpiller Banner",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Browse Products by Usage"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Description",
+      "default": "<p>At Starship Packaging, we believe you shouldn’t have to choose between doing good and growing fast. That’s why we offer a full range of sustainable, high-performance packaging for growth-stage and enterprise cannabis brands.</p><p>Whether you need jars for flower, tubes for pre rolls, or bags for gummies, we’re excited to serve your business and support you as you grow. Learn more about our full range of packaging solutions below.</p>"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "GET A QUOTE & SAMPLES"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 400,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 400,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mb",
+      "min": 0,
+      "max": 400,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding top mobile",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mb",
+      "min": 0,
+      "max": 400,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding bottom mobile",
+      "default": 60
+    }
+  ],
+  "presets": [
+    {
+      "name": "FS Subpiller Banner"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,156 @@
+<style>
+  .fs_home_banner_section-{{ section.id }}{
+      padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px;
+      {% if section.settings.background_image %}
+            background-image: url("{{ section.settings.background_image | img_url: "master" }}");
+      {% endif %}
+  }
+
+  @media only screen and (max-width: 768px){
+      .fs_home_banner_section-{{ section.id }}{
+          padding: {{ section.settings.padding_top | divided_by: 2 }}px 0 {{ section.settings.padding_bottom | divided_by: 2 }}px;
+          {% if section.settings.background_image_mobile %}
+              background-image: url("{{ section.settings.background_image_mobile | img_url: "master" }}");
+          {% endif %}
+      }
+  }
+</style>
+
+<!-- fs_home_banner section start -->
+<section class="fs_home_banner_section fs_packaging_banner_section fs_home_banner_section-{{ section.id }} {{ section.settings.custom_classes }}">
+  <div class="container">
+    <div class="row gx-5">
+      <div class="col-12 col-lg-7">
+        <div class="text_content">
+          <h1 class="heading_one">{{ section.settings.heading_one }}</h1>
+          <h1 class="heading_two">{{ section.settings.heading_two }}</h1>
+          <div class="rte text">
+            {{ section.settings.description }}
+          </div>
+
+          <div class="button_box">
+            {% if section.settings.button_one_label != blank %}
+              <a href="{{ section.settings.button_one_link }}" class="button_one">
+                {{- section.settings.button_one_label -}}
+              </a>
+            {% endif %}
+            {% if section.settings.button_two_label != blank %}
+              <a href="{{ section.settings.button_two_link }}" class="button_two">
+                {{- section.settings.button_two_label -}}
+              </a>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-lg-5">
+        <div class="img_content">
+          <div class="imgbox">
+            {% render 'lazy-img', image: section.settings.banner_image, size: 'master', no_preview: true %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- fs_home_banner section end -->
+
+{% schema %}
+{
+  "name": "FS Packaging Banner",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "banner_image",
+      "label": "Banner image"
+    },
+    {
+      "type": "text",
+      "id": "heading_one",
+      "label": "Heading one",
+      "default": "Planet-First Cannabis Packaging"
+    },
+    {
+      "type": "text",
+      "id": "heading_two",
+      "label": "Heading two",
+      "default": "—Without the Premium Price Tag"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description",
+      "default": "<p>We help cannabis brands scale with custom solutions that are compliant, cost-effective, and built to align with your values, visuals, and operational needs.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_one_label",
+      "label": "Button one label",
+      "default": "GET A QUOTE & SAMPLES"
+    },
+    {
+      "type": "url",
+      "id": "button_one_link",
+      "label": "Button one link"
+    },
+    {
+      "type": "text",
+      "id": "button_two_label",
+      "label": "Button two label",
+      "default": "DISCUSS SOLUTIONS"
+    },
+    {
+      "type": "url",
+      "id": "button_two_link",
+      "label": "Button two link"
+    },
+    {
+      "type": "header",
+      "content": "Background"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Background image desktop"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image_mobile",
+      "label": "Background image mobile"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 400,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 400,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 60
+    },
+    {
+      "type": "text",
+      "id": "custom_classes",
+      "label": "Custom classes"
+    }
+  ],
+  "presets": [
+    {
+      "name": "FS Packaging Banner"
+    }
+  ]
+}
+{% endschema %}

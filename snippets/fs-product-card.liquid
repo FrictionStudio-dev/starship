@@ -1,0 +1,9 @@
+<a href="{{ product.url }}" class="fs_product_card">
+  <div class="head">
+    {% render "lazy-img", image: product.featured_image, size: "grande" %}
+  </div>
+  <div class="body">
+    <h2 class="fs_title">{{product.title}}</h2>
+    <div class="rte text">{{ product.description }}</div>
+  </div>
+</a>

@@ -1,0 +1,25 @@
+{% unless block.settings.contact_info == blank %}
+  <div class="pf-product-block" {{ block.shopify_attributes }}>
+    <h4 class="pf-product-contact">{{ block.settings.contact_info }}</h4>
+  </div>
+{% endunless %}
+
+{% schema %}
+{
+  "name": "Contact & inquiry",
+  "tag": null,
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "contact_info",
+      "label": "Contact info",
+      "default": "To discuss pricing call us at <a href='tel:+17078009232' title='tel:+1707-800-9232'>707-800-9232</a> or email <a href='mailto:info@treehuggercontainers.com' title='mailto:info@treehuggercontainers.com'>info@treehuggercontainers.com</a>"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Contact & inquiry"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,52 @@
+{% if filter.min_value.value %}
+  {%- assign min_value = filter.min_value.value | divided_by: 100.0 -%}
+{% else %}
+  {%- assign min_value = 0.0 -%}
+{% endif %}
+
+{% if filter.max_value.value %}
+  {%- assign max_value = filter.max_value.value | divided_by: 100.0 -%}
+{% else %}
+  {%- assign max_value = filter.range_max | divided_by: 100.0 -%}
+{% endif %}
+
+<div class="pf-cofilteroptions-price">
+  <pf-price-range>
+    <div class="pf-pricerange-track">
+      <span class="pf-min-track"></span>
+      <span class="pf-max-track"></span>
+    </div>
+    <div class="pf-pricerange-list">
+      <div class="pf-pricerange-item">
+        <span class="pf-pricerange-icon">$</span>
+        <input
+          data-min-value
+          type="number"
+          id="{{ filter.min_value.param_name }}"
+          name="{{ filter.min_value.param_name }}"
+          min="0"
+          max="{{ filter.range_max | divided_by: 100 | round }}"
+          value="{{ min_value }}"
+          data-param="{{ filter.min_value.param_name }}"
+          class="pf-pricerange-input"
+        >
+        <span class="pf-pricerange-label"> Min </span>
+      </div>
+      <div class="pf-pricerange-item">
+        <span class="pf-pricerange-icon">$</span>
+        <input
+          data-max-value
+          type="number"
+          id="{{ filter.max_value.param_name }}"
+          name="{{ filter.max_value.param_name }}"
+          min="0"
+          max="{{ filter.range_max | divided_by: 100 | round }}"
+          value="{{ max_value }}"
+          data-param="{{ filter.max_value.param_name }}"
+          class="pf-pricerange-input"
+        >
+        <span class="pf-pricerange-label"> Max </span>
+      </div>
+    </div>
+  </pf-price-range>
+</div>

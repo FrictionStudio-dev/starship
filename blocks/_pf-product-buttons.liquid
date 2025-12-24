@@ -1,0 +1,58 @@
+<div class="pf-product-block" {{ block.shopify_attributes }}>
+  <div class="pf-product-buttons">
+    {% unless block.settings.btn_label_1 == blank %}
+      <a href="{{ block.settings.btn_url_1 | default: "#" }}" class="pf-product-btn">
+        {{ block.settings.btn_label_1 }}
+      </a>
+    {% endunless %}
+    {% unless block.settings.btn_label_2 == blank %}
+      <a href="{{ block.settings.btn_url_2 | default: "#" }}" class="pf-product-btn">
+        {{ block.settings.btn_label_2 }}
+      </a>
+    {% endunless %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Action buttons",
+  "tag": null,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Button 1"
+    },
+    {
+      "type": "text",
+      "id": "btn_label_1",
+      "label": "Label",
+      "default": "Customize Bag"
+    },
+    {
+      "type": "url",
+      "id": "btn_url_1",
+      "label": "Link"
+    },
+    {
+      "type": "header",
+      "content": "Button 2"
+    },
+    {
+      "type": "text",
+      "id": "btn_label_2",
+      "label": "Label",
+      "default": "Pricing Catalog"
+    },
+    {
+      "type": "url",
+      "id": "btn_url_2",
+      "label": "Link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Action buttons"
+    }
+  ]
+}
+{% endschema %}

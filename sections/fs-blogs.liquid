@@ -1,0 +1,113 @@
+<!-- fs_blogs section start -->
+<section class='fs_blogs_section'>
+  <div class='container'>
+    <div class="top_content">
+      <div class="heading_box">
+        <h2 class="fs_heading">{{ section.settings.section_heading }}</h2>
+
+        {% if section.settings.read_more_label != blank %}
+          <a href="{{ section.settings.read_more_link }}" class="button_two d-none d-md-block">{{ section.settings.read_more_label }}</a>
+        {% endif %}
+      </div>
+
+      {% if section.settings.blog != blank %}
+        <fs-blog-slide class="swiper fs_blog_slider">
+          <div class="swiper-wrapper">
+            {% for article in blogs[section.settings.blog].articles limit: section.settings.article_limit %}
+              <div class="swiper-slide">
+                <a href="{{ article.url }}" class="blog-slide">
+                  {% render "lazy-img", image: article.image, size: "grande" %}
+                  <div class="body">
+                    <h2 class="fs_title">{{ article.title }}</h2>
+                  </div>
+                </a>
+              </div>
+            {% endfor %}
+          </div>
+        </fs-blog-slide>
+      {% endif %}
+
+      {% if section.settings.read_more_label != blank %}
+        <a href="{{ section.settings.read_more_link }}" class="button_two d-block d-md-none">{{ section.settings.read_more_label }}</a>
+      {% endif %}
+    </div>
+
+    <div class="bottom_content">
+        <h2 class="fs_title">{{ section.settings.bottom_title }}</h2>
+        <div class="rte text">{{ section.settings.bottom_text }}</div>
+
+      {% if section.settings.button_label != blank %}
+        <a href="{{ section.settings.button_link }}" class="button_one">{{ section.settings.button_label }}</a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+<!-- fs_blogs section end -->
+
+{% schema %}
+{
+  "name": "FS Blogs",
+  "settings": [
+    {
+      "type": "text",
+      "id": "section_heading",
+      "label": "Section Heading",
+      "default": "Recent Blogs"
+    },
+    {
+      "type": "blog",
+      "id": "blog",
+      "label": "Select Blog"
+    },
+    {
+      "type": "range",
+      "id": "article_limit",
+      "label": "Number of Articles to Show",
+      "default": 3,
+      "min": 1,
+      "max": 10,
+      "step": 1
+    },
+    {
+      "type": "text",
+      "id": "read_more_label",
+      "label": "Read More Button Label",
+      "default": "Read more"
+    },
+    {
+      "type": "url",
+      "id": "read_more_link",
+      "label": "Read More Button Link"
+    },
+    {
+      "type": "text",
+      "id": "bottom_title",
+      "label": "Bottom Title",
+      "default": "Get Sustainable Cannabis Packaging That Performs"
+    },
+    {
+      "type": "richtext",
+      "id": "bottom_text",
+      "label": "Bottom Text",
+      "default": "<p>Try our products and see why clients are raving about the Starship difference.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Bottom Button Label",
+      "default": "GET A QUOTE & SAMPLES"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Bottom Button Link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "FS Blogs",
+      "category": "Blog"
+    }
+  ]
+}
+{% endschema %}

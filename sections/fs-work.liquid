@@ -1,0 +1,139 @@
+<style>
+  .fs_work_section-{{ section.id }}{
+      padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px;
+      {% if section.settings.background_image %}
+            background-image: url("{{ section.settings.background_image | img_url: "master" }}");
+      {% endif %}
+  }
+
+  @media only screen and (max-width: 768px){
+      .fs_work_section-{{ section.id }}{
+          padding: {{ section.settings.padding_top | divided_by: 2 }}px 0 {{ section.settings.padding_bottom | divided_by: 2 }}px;
+          {% if section.settings.background_image_mobile %}
+              background-image: url("{{ section.settings.background_image_mobile | img_url: "master" }}");
+          {% endif %}
+      }
+  }
+</style>
+
+<!-- fs_work section start -->
+<section class="fs_work_section fs_work_section-{{ section.id }} {{ section.settings.custom_classes }}">
+  <div class="container">
+    <div class="fs_heading">{{ section.settings.section_heading }}</div>
+
+    <div class="row g-0 md-g-5">
+      {% for block in section.blocks %}
+        <div class="col-12 col-md-6">
+          <div class="work_card">
+            <h2 class="count">{{ forloop.index }}.</h2>
+            <div class="content_box">
+              <h2 class="fs_title">{{ block.settings.title }}</h2>
+              <div class="rte text">
+                {{ block.settings.description }}
+              </div>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    {% if section.settings.button_label != blank %}
+      <a href="{{ section.settings.button_link }}" class="button_one">{{ section.settings.button_label }}</a>
+    {% endif %}
+  </div>
+</section>
+<!-- fs_work section end -->
+
+{% schema %}
+{
+  "name": "FS How It Works",
+  "settings": [
+    {
+      "type": "text",
+      "id": "section_heading",
+      "label": "Section Heading",
+      "default": "Here’s how it works:"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button Label",
+      "default": "GET A QUOTE & SAMPLES"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "header",
+      "content": "Background"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Background image desktop"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image_mobile",
+      "label": "Background image mobile"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 60
+    },
+    {
+      "type": "text",
+      "id": "custom_classes",
+      "label": "Custom classes"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "work_step",
+      "name": "Work Step",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Step Title",
+          "default": "Request Samples"
+        },
+        {
+          "type": "richtext",
+          "id": "description",
+          "label": "Step Description",
+          "default": "<p>Get your hands on the packaging so you can see the difference for yourself.</p>"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "FS How It Works"
+    }
+  ]
+}
+{% endschema %}

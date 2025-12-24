@@ -1,0 +1,123 @@
+<style>
+  .featured_products_section-{{ section.id }}{
+      padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px;
+  }
+
+  @media only screen and (max-width: 768px){
+      .featured_products_section-{{ section.id }}{
+          padding: {{ section.settings.padding_top | divided_by: 2 }}px 0 {{ section.settings.padding_bottom | divided_by: 2 }}px;
+      }
+  }
+</style>
+
+<!-- featured_products section start -->
+<section class="featured_products_section featured_products_section-{{ section.id }}">
+  <div class="container">
+    {% if section.settings.section_heading != blank %}
+      <h2 class="fs_heading">{{ section.settings.section_heading }}</h2>
+    {% endif %}
+
+    <div class="slide_wrapper">
+      <featured-products-slider class="swiper fs-featured-products-slider">
+        <div class="swiper-wrapper">
+          {% for block in section.blocks %}
+            <div class="swiper-slide">
+              <div class="product-slide">
+                {% render 'lazy-img', image: block.settings.product_image, size: 'master', no_preview: true %}
+                {% if block.settings.product_label != blank %}
+                  <a href="{{ block.settings.product_link }}" class="button_two">{{ block.settings.product_label }}</a>
+                {% endif %}
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+
+        <div class="swiper-button-prev">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M15.212 9.73622e-05C12.6103 7.43698 12.8241 8.7015 15.212 15.6094L3.50989e-05 7.83391L15.212 9.73622e-05Z" fill="#2B415A"/>
+          </svg>
+        </div>
+        <div class="swiper-button-next">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M6.94709e-06 15.6093C2.6017 8.1724 2.38797 6.90787 7.62939e-06 -6.64939e-07L15.212 7.77546L6.94709e-06 15.6093Z" fill="#2B415A"/>
+          </svg>
+        </div>
+      </featured-products-slider>
+    </div>
+  </div>
+</section>
+<!-- featured_products section end -->
+
+{% schema %}
+{
+  "name": "FS Featured Products",
+  "settings": [
+    {
+      "type": "text",
+      "id": "section_heading",
+      "label": "Section Heading",
+      "default": "Explore Popular Products"
+    },
+    {
+      "type": "image_picker",
+      "id": "nav_icon",
+      "label": "Navigation Icon",
+      "info": "Used for both previous and next buttons"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 60
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product_slide",
+      "name": "Product Slide",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "product_image",
+          "label": "Product Image"
+        },
+        {
+          "type": "text",
+          "id": "product_label",
+          "label": "Button Label",
+          "default": "CUSTOM GLASS JAR AND LID"
+        },
+        {
+          "type": "url",
+          "id": "product_link",
+          "label": "Product Link"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 10,
+  "presets": [
+    {
+      "name": "FS Featured Products"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,176 @@
+<style>
+  .fs_faq_section-{{ section.id }} {
+    padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px;
+  }
+
+  @media only screen and (max-width: 768px) {
+    .fs_faq_section-{{ section.id }} {
+      padding: {{ section.settings.padding_top_mb }}px 0 {{ section.settings.padding_bottom_mb }}px;
+    }
+  }
+</style>
+
+<!-- fs_faq section start -->
+<section class="fs_faq_section fs_faq_section-{{ section.id }} {{ section.settings.custom_classes }}">
+  <div class="container">
+    {% if section.settings.title != blank or section.settings.top_button_label != blank or section.blocks.size > 0 %}
+      <div class="top_content">
+        <div class="content_inner">
+          <div class="heading_box">
+            <h2 class="fs_title">{{ section.settings.title }}</h2>
+            {% if section.settings.top_button_label != blank %}
+              <a href="{{ section.settings.top_button_link }}" class="button_two">
+                {{ section.settings.top_button_label }}
+              </a>
+            {% endif %}
+          </div>
+
+          <fs-accordion class="fs_accordion">
+            {% for block in section.blocks %}
+              <div class="fs_accordion_item" {{ block.shopify_attributes }}>
+                <div class="header">
+                  <h2 class="fs_title">{{ block.settings.question }}</h2>
+                  <div class="icon_box"></div>
+                </div>
+                <div class="content">
+                  <div class="content_inner">
+                    <div class="rte text">
+                      {{ block.settings.answer }}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            {% endfor %}
+          </fs-accordion>
+        </div>
+      </div>
+    {% endif %}
+
+    <div class="bottom_content">
+      <h2 class="fs_title">{{ section.settings.bottom_title }}</h2>
+      <div class="rte text">{{ section.settings.bottom_text }}</div>
+
+      {% if section.settings.bottom_button_label != blank %}
+        <a href="{{ section.settings.bottom_button_link }}" class="button_one">
+          {{ section.settings.bottom_button_label }}
+        </a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+<!-- fs_faq section end -->
+
+{% schema %}
+{
+  "name": "FS FAQ",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "title",
+      "label": "Top Title"
+    },
+    {
+      "type": "text",
+      "id": "top_button_label",
+      "label": "Top Button Label"
+    },
+    {
+      "type": "url",
+      "id": "top_button_link",
+      "label": "Top Button Link"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "bottom_title",
+      "label": "Bottom Title"
+    },
+    {
+      "type": "richtext",
+      "id": "bottom_text",
+      "label": "Bottom Text"
+    },
+    {
+      "type": "text",
+      "id": "bottom_button_label",
+      "label": "Bottom Button Label"
+    },
+    {
+      "type": "url",
+      "id": "bottom_button_link",
+      "label": "Bottom Button Link"
+    },
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 400,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 400,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mb",
+      "min": 0,
+      "max": 400,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Top (Mobile)",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mb",
+      "min": 0,
+      "max": 400,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Bottom (Mobile)",
+      "default": 40
+    },
+    {
+      "type": "text",
+      "id": "custom_classes",
+      "label": "Custom classes"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "faq_item",
+      "name": "FAQ Item",
+      "settings": [
+        {
+          "type": "inline_richtext",
+          "id": "question",
+          "label": "Question"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "FS FAQ"
+    }
+  ]
+}
+{% endschema %}

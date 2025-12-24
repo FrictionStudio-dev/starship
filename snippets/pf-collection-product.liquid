@@ -1,0 +1,25 @@
+{% if product %}
+  <div class="pf-collection-product">
+    <div class="pf-colproduct-head">
+      <a href="{{ product.url }}" class="pf-colproduct-img">
+        {{ product.featured_image | image_url: width: 500 | image_tag }}
+      </a>
+    </div>
+    <div class="pf-colproduct-body">
+      <a href="{{ product.url }}" class="pf-colproduct-title">
+        {{ product.title }}
+      </a>
+      {% unless product.metafields.custom.short_summary == blank %}
+        <div class="pf-colproduct-summary">
+          {{ product.metafields.custom.short_summary | metafield_tag }}
+        </div>
+      {% endunless %}
+    </div>
+    <div class="pf-colproduct-footer">
+      <p class="pf-colproduct-price">
+        <span>{{ product.price | money }}</span>/Unit
+      </p>
+      <a href="{{ product.url }}" class="pf-colproduct-btn"> All buying options </a>
+    </div>
+  </div>
+{% endif %}

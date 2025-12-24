@@ -1,0 +1,20 @@
+{% assign subtitle = product.metafields.custom.product_subtitle | default: '' | strip %}
+
+{% unless subtitle == '' %}
+  <div class="pf-product-block" {{ block.shopify_attributes }}>
+    <h4 class="pf-product-subtitle">{{ subtitle }}</h4>
+  </div>
+{% endunless %}
+
+{% schema %}
+{
+  "name": "Subtitle",
+  "tag": null,
+  "settings": [],
+  "presets": [
+    {
+      "name": "Subtitle"
+    }
+  ]
+}
+{% endschema %}

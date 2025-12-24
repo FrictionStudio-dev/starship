@@ -1,0 +1,140 @@
+<style>
+.fs_packaging_section-{{ section.id }}{
+    padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px;
+    {% if section.settings.background_image %}
+          background-image: url("{{ section.settings.background_image | img_url: "master" }}");
+    {% endif %}
+}
+
+@media only screen and (max-width: 768px){
+    .fs_packaging_section-{{ section.id }}{
+        padding: {{ section.settings.padding_top | divided_by: 2 }}px 0 {{ section.settings.padding_bottom | divided_by: 2 }}px;
+        {% if section.settings.background_image_mobile %}
+            background-image: url("{{ section.settings.background_image_mobile | img_url: "master" }}");
+        {% endif %}
+    }
+}
+</style>
+
+<!-- fs_packaging section start -->
+<section class='fs_packaging_section fs_packaging_section-{{ section.id }}'>
+  <div class='container'>
+
+    <div class="astonuts">
+        {% render "lazy-img", image: section.settings.astronuts_image, size: "master", no_preview: true  %}
+    </div>
+
+    <div class='row g-0'>
+      {% for block in section.blocks %}
+        <div class="col-12 col-md-6">
+          <div class="packaging_card packaging_card-{{ forloop.index }}">
+            <div class="head">
+              {% render "lazy-img", image: block.settings.card_image, size: "master", no_preview: true  %}
+            </div>
+            <div class="body">
+                <h2 class="fs_title">{{ block.settings.title }}</h2>
+                <div class="rte list">
+                  {{ block.settings.list_content }}
+                </div>
+            </div>
+            {% if block.settings.button_label != blank %}
+              <a href="{{ block.settings.button_link }}" class="button_two">{{ block.settings.button_label }}</a>
+            {% endif %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+<!-- fs_packaging section end -->
+
+{% schema %}
+{
+  "name": "FS Packaging",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "astronuts_image",
+      "label": "Astronuts Image"
+    },
+    {
+        "type": "header",
+        "content": "Background"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Background image desktop"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image_mobile",
+      "label": "Background image mobile"
+    },
+    {
+        "type": "header",
+        "content": "Section padding"
+    },
+    {
+        "type": "range",
+        "id": "padding_top",
+        "min": 0,
+        "max": 200,
+        "step": 2,
+        "unit": "px",
+        "label": "Padding top",
+        "default": 60
+    },
+    {
+        "type": "range",
+        "id": "padding_bottom",
+        "min": 0,
+        "max": 200,
+        "step": 2,
+        "unit": "px",
+        "label": "Padding bottom",
+        "default": 60
+    }
+  ],
+  "blocks": [
+    {
+      "type": "packaging_card",
+      "name": "Packaging Card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "card_image",
+          "label": "Card Image"
+        },
+        {
+          "type": "richtext",
+          "id": "title",
+          "label": "Title",
+        },
+        {
+          "type": "richtext",
+          "id": "list_content",
+          "label": "List content",
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button Label",
+          "default": "LEARN MORE"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button Link",
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "FS Packaging",
+    }
+  ]
+}
+{% endschema %}

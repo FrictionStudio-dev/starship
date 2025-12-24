@@ -1,0 +1,145 @@
+<style>
+.fs_shop_category_section-{{ section.id }}{
+    padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px;
+}
+
+@media only screen and (max-width: 768px){
+    .fs_shop_category_section-{{ section.id }}{
+        padding: {{ section.settings.padding_top_mb }}px 0 {{ section.settings.padding_bottom_mb }}px;
+    }
+}
+</style>
+
+<!-- fs-shop-category.liquid -->
+<section class="fs_shop_category_section fs_shop_category_section-{{ section.id }} {{ section.settings.custom_classes }}">
+  <div class="container">
+    <h2 class="fs_heading">{{ section.settings.heading }}</h2>
+    <div class="row">
+      {% for block in section.blocks %}
+        <div class="col-12 col-md-6">
+          <div class="fs_category_card fs_category_card-{{ forloop.index }}">
+            <div class="head">
+                {% render "lazy-img", image: block.settings.image, size: "master"  %}
+            </div>
+            <div class="body">
+              <div class="top_content">
+                <h2 class="fs_title">{{ block.settings.title }}</h2>
+                <div class="rte text">
+                  {{ block.settings.text }}
+                </div>
+              </div>
+              <a href="{{ block.settings.button_link }}" class="button_two">
+                {{ block.settings.button_label }}
+              </a>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "FS Shop Category",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Section Heading",
+      "default": "Shop by Packaging Type"
+    },
+    {
+        "type": "header",
+        "content": "Section padding"
+    },
+    {
+        "type": "range",
+        "id": "padding_top",
+        "min": 0,
+        "max": 400,
+        "step": 5,
+        "unit": "px",
+        "label": "Padding top",
+        "default": 60
+    },
+    {
+        "type": "range",
+        "id": "padding_bottom",
+        "min": 0,
+        "max": 400,
+        "step": 5,
+        "unit": "px",
+        "label": "Padding bottom",
+        "default": 60
+    },
+    {
+        "type": "range",
+        "id": "padding_top_mb",
+        "min": 0,
+        "max": 400,
+        "step": 5,
+        "unit": "px",
+        "label": "Padding top mobile",
+        "default": 60
+    },
+    {
+        "type": "range",
+        "id": "padding_bottom_mb",
+        "min": 0,
+        "max": 400,
+        "step": 5,
+        "unit": "px",
+        "label": "Padding bottom mobile",
+        "default": 60
+    },
+    {
+      "type": "text",
+      "id": "custom_classes",
+      "label": "Custom classes",
+    },
+  ],
+  "blocks": [
+    {
+      "type": "category_card",
+      "name": "Category Card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Category Image"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "title",
+          "label": "Category Title",
+          "default": "Stock Cannabis Packaging"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Category Description",
+          "default": "<p>Made with recycled materials, our standard packaging is premium, fairly priced, and always compliant.<br><br>Choose from Mylar bags, glass jars, child-resistant tins, and more.</p>"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button Label",
+          "default": "Shop Standard Cannabis Packaging"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button Link",
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "FS Shop Category",
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,65 @@
+<pf-product-tabs>
+  <div class="pf-prodetails-tabs">
+    <div class="pf-tabs-header">
+      <div class="pf-tabs-triggers">
+        <button
+          class="pf-tabs-trigger"
+          data-tab-trigger="key_features"
+          data-active
+        >
+          Key Features & Details
+        </button>
+        <button
+          class="pf-tabs-trigger"
+          data-tab-trigger="environmental_impact"
+        >
+          Environmental Impact
+        </button>
+        <button
+          class="pf-tabs-trigger"
+          data-tab-trigger="other_sizes"
+        >
+          Other Sizes
+        </button>
+      </div>
+    </div>
+    <div class="pf-tabs-body">
+      <div class="pf-tabs-list">
+        <div class="pf-tabs-content" data-tab-content="key_features" data-active>
+          {{ product.metafields.custom.key_features | metafield_tag }}
+        </div>
+        <div class="pf-tabs-content" data-tab-content="environmental_impact">
+          {{ product.metafields.custom.environmental_impact | metafield_tag }}
+        </div>
+        <div class="pf-tabs-content" data-tab-content="other_sizes">
+          <div class="pf-tabsizes-list">
+            {% for size_product in product.metafields.custom.other_available_sizes.value %}
+              <a href="{{ size_product.url }}" class="pf-tabsize-item">
+                <div class="pf-tabsize-img">
+                  {{ size_product.featured_image | image_url: width: 200 | image_tag }}
+                </div>
+                <h5 class="pf-tabsize-title">
+                  {{ size_product.title }}
+                </h5>
+              </a>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</pf-product-tabs>
+
+{% schema %}
+{
+  "name": "Details tabs",
+  "tag": null,
+  "settings": [],
+  "blocks": [],
+  "presets": [
+    {
+      "name": "Details tabs"
+    }
+  ]
+}
+{% endschema %}

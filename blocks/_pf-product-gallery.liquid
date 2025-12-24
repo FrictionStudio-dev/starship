@@ -1,0 +1,47 @@
+<pf-product-media-gallery
+  {{ block.shopify_attributes }}
+>
+  <div class="pf-prodmedia-gallery">
+    <div class="pf-prodmedia-top">
+      <div class="swiper" data-main-slider>
+        <div class="swiper-wrapper">
+          {% for image in product.images %}
+            <div class="swiper-slide">
+              <div class="pf-prodmedia-img">
+                {{ image | image_url: width: 800 | image_tag }}
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="pf-prodmedia-pagination" data-slider-pagination></div>
+    </div>
+    <div class="pf-prodmedia-bottom">
+      <div class="swiper" data-thumb-slider>
+        <div class="swiper-wrapper">
+          {% for image in product.images %}
+            <div class="swiper-slide">
+              <div class="pf-prodmedia-thumb">
+                {{ image | image_url: width: 160 | image_tag }}
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</pf-product-media-gallery>
+
+{% schema %}
+{
+  "name": "Media gallery",
+  "tag": null,
+  "settings": [],
+  "blocks": [],
+  "presets": [
+    {
+      "name": "Media gallery"
+    }
+  ]
+}
+{% endschema %}

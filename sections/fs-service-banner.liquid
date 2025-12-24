@@ -1,0 +1,118 @@
+<style>
+.fs_service_banner_section-{{ section.id }}{
+    padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px;
+    {% if section.settings.background_image %}
+          background-image: url("{{ section.settings.background_image | img_url: "master" }}");
+    {% endif %}
+}
+
+@media only screen and (max-width: 768px){
+    .fs_service_banner_section-{{ section.id }}{
+        padding: {{ section.settings.padding_top_mb }}px 0 {{ section.settings.padding_bottom_mb }}px;
+        {% if section.settings.background_image_mobile %}
+            background-image: url("{{ section.settings.background_image_mobile | img_url: "master" }}");
+        {% endif %}
+    }
+}
+</style>
+
+
+<!-- fs_service_banner.liquid -->
+<section class="fs_service_banner_section fs_service_banner_section-{{ section.id }}">
+  <div class="container">
+    <h1 class="fs_heading_one">{{ section.settings.heading_one }}</h1>
+    <h1 class="fs_heading_tow">{{ section.settings.heading_two }}</h1>
+    <div class="rte text">
+      {{ section.settings.text }}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "FS Service Banner",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "heading_one",
+      "label": "Heading",
+      "default": "High-Performance Cannabis Packaging"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading_two",
+      "label": "Sub Heading",
+      "default": "for Growing Brands"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Description",
+      "default": "<p>Scale your cannabis business with a range of packaging for flower, pre rolls, edibles, vapes, concentrates, and more.</p>"
+    },
+    {
+        "type": "header",
+        "content": "Background"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Background image desktop"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image_mobile",
+      "label": "Background image mobile"
+    },
+    {
+        "type": "header",
+        "content": "Section padding"
+    },
+    {
+        "type": "range",
+        "id": "padding_top",
+        "min": 0,
+        "max": 400,
+        "step": 5,
+        "unit": "px",
+        "label": "Padding top",
+        "default": 60
+    },
+    {
+        "type": "range",
+        "id": "padding_bottom",
+        "min": 0,
+        "max": 400,
+        "step": 5,
+        "unit": "px",
+        "label": "Padding bottom",
+        "default": 60
+    },
+    {
+        "type": "range",
+        "id": "padding_top_mb",
+        "min": 0,
+        "max": 400,
+        "step": 5,
+        "unit": "px",
+        "label": "Padding top mobile",
+        "default": 60
+    },
+    {
+        "type": "range",
+        "id": "padding_bottom_mb",
+        "min": 0,
+        "max": 400,
+        "step": 5,
+        "unit": "px",
+        "label": "Padding bottom mobile",
+        "default": 60
+    }
+  ],
+  "presets": [
+    {
+      "name": "FS Service Banner"
+    }
+  ]
+}
+{% endschema %}

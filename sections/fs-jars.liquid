@@ -1,0 +1,126 @@
+<style>
+  .fs_jars_section-{{ section.id }} {
+    padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px;
+  }
+
+  @media only screen and (max-width: 768px) {
+    .fs_jars_section-{{ section.id }} {
+      padding: {{ section.settings.padding_top_mb }}px 0 {{ section.settings.padding_bottom_mb }}px;
+    }
+  }
+</style>
+
+<!-- fs_jars section start -->
+<section class="fs_jars_section fs_jars_section-{{ section.id }}">
+  <div class="container">
+    <h2 class="fs_heading">{{ section.settings.heading }}</h2>
+    <div class="row">
+      {% for block in section.blocks %}
+        <div class="col-12 col-md-3" {{ block.shopify_attributes }}>
+          <div class="jar_card">
+            <div class="head">
+              <div class="imgbox">
+                {% render 'lazy-img', image: block.settings.image, size: 'master', full: true %}
+              </div>
+            </div>
+            <div class="body">
+              {% if block.settings.title != blank %}
+                <a href="{{ block.settings.link }}" class="fs_title">
+                  {{ block.settings.title }}
+                </a>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+<!-- fs_jars section end -->
+
+{% schema %}
+{
+  "name": "FS Jars",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Jars"
+    },
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 400,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 400,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mb",
+      "min": 0,
+      "max": 400,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding top mobile",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mb",
+      "min": 0,
+      "max": 400,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding bottom mobile",
+      "default": 60
+    }
+  ],
+  "blocks": [
+    {
+      "type": "jar",
+      "name": "Jar Card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Jar Image"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "title",
+          "label": "Product Title",
+          "default": "1 Gram Post-Consumer Recycled Mylar Bag Custom Printed"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Product Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "FS Jars"
+    }
+  ]
+}
+{% endschema %}

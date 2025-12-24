@@ -1,0 +1,54 @@
+{% liquid
+  if desk_img_position > 0
+    assign desk_img_position = desk_img_position | append: '%'
+  else
+    assign desk_img_position = 'center'
+  endif
+
+  if mobl_img_position > 0
+    assign mobl_img_position = mobl_img_position | append: '%'
+  else
+    assign mobl_img_position = 'center'
+  endif
+%}
+
+<div class="lazy_imgbox {% if full %} imgbox_full {% else %} imgbox {% endif %}  {{ classes }}">
+  {% if image %}
+    <img
+      {% if lazyload %}
+        class="lazyload blur-up {% if mobile_image %} d-none d-md-block {% endif %} desktop_image"
+        src="{{ image | img_url: '100x100' }}"
+        data-src="{{ image | img_url: size }}"
+      {% else %}
+        class="{% if mobile_image %} desktop_image d-none d-md-block{% endif %}"
+        src="{{ image | img_url: size }}"
+      {% endif %}
+      style="--image-position: {{ desk_img_position }}"
+      alt="{{ alt | default: image.alt }}"
+      height="100"
+      width="100"
+    >
+
+    {% if mobile_image %}
+      <img
+        {% if lazyload %}
+          class="lazyload blur-up d-block d-md-none mobile_image"
+          src="{{ mobile_image | img_url: '100x100' }}"
+          data-src="{{ mobile_image | img_url: size }}"
+        {% else %}
+          class="mobile_image d-block d-md-none"
+          src="{{ mobile_image | img_url: size }}"
+        {% endif %}
+        style="--image-position: {{ mobl_img_position }}"
+        alt="{{ alt | default: mobile_image.alt }}"
+        height="100"
+        width="100"
+      >
+    {% endif %}
+
+  {% else %}
+    {% unless no_preview %}
+      {{ 'hero-apparel-2' | placeholder_svg_tag: 'placeholder-svg' }}
+    {% endunless %}
+  {% endif %}
+</div>

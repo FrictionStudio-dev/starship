@@ -1,0 +1,8 @@
+<div class="pf-related-collection">
+  <h2 class="pf-rcollection-title">{{ rel_collection.title }}</h2>
+  <div class="pf-rcollection-products">
+    {% for product in rel_collection.products %}
+      {% render 'pf-collection-product', product: product %}
+    {% endfor %}
+  </div>
+</div>

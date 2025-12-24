@@ -1,0 +1,20 @@
+{% assign description = product.description | default: '' | strip %}
+
+{% unless description == '' %}
+  <div class="pf-product-block" {{ block.shopify_attributes }}>
+    <div class="pf-product-description">{{ description }}</div>
+  </div>
+{% endunless %}
+
+{% schema %}
+{
+  "name": "Description",
+  "tag": null,
+  "settings": [],
+  "presets": [
+    {
+      "name": "Description"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,561 @@
+<style>
+  .pf-main-collection {
+    background: #fff;
+    padding-top: 60px;
+    padding-bottom: 156px;
+  }
+
+  .pf-main-collection .pf-container {
+    width: calc(100% - 34px);
+    max-width: 1170px;
+    margin-inline: auto;
+  }
+
+  .pf-main-collection .pf-filter-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 11.4px;
+    background: #DFE671;
+    width: calc(100% + 34px);
+    margin-left: -17px;
+    border: none;
+    padding: 14px;
+    cursor: pointer;
+    margin-bottom: 30px;
+  }
+
+  .pf-main-collection .pf-filter-toggle * {
+    cursor: inherit;
+  }
+
+  .pf-main-collection .pf-filter-toggle .pf-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 18px;
+    height: 20px;
+  }
+
+  .pf-main-collection .pf-filter-toggle .pf-text {
+    font-family: var(--font-futura-cond);
+    font-weight: 700;
+    font-size: 23px;
+    line-height: 1;
+    letter-spacing: 2.3px;
+    text-align: center;
+    text-transform: uppercase;
+    color: #2B415A;
+  }
+
+  .pf-main-collection .pf-collection-heading {
+    font-family: var(--font-unbounded);
+    font-weight: 500;
+    font-size: 32px;
+    line-height: 1;
+    letter-spacing: 0;
+    text-align: center;
+    text-transform: uppercase;
+    color: #2B415A;
+    margin-bottom: 64px;
+  }
+
+  .pf-main-collection .pf-collection-row {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 20px;
+    transition: all ease 350ms;
+  }
+
+  .pf-main-collection:not(:has(.pf-cofilter-accordion)) .pf-collection-row {
+    grid-template-columns: 1fr;
+  }
+
+  .pf-main-collection .pf-collection-activefilters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .pf-main-collection .pf-collection-activefilters:not(:has(.pf-filters-active)) {
+    display: none;
+  }
+
+  .pf-main-collection .pf-collection-activefilters a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background:hsl(60, 55.60%, 90%);
+    padding: 3px 8px;
+    border-radius: 4px;
+    color: #2B415A;
+    font-family: var(--font-futura);
+    font-size: 15px;
+    font-weight: 400;
+    cursor: pointer;
+  }
+
+  .pf-main-collection .pf-collection-activefilters a * {
+    cursor: inherit;
+  }
+
+  .pf-main-collection .pf-collection-activefilters a .pf-icon {
+    display: flex;
+    width: 12px;
+    height: 12px;
+  }
+
+  .pf-main-collection .pf-collection-activefilters a .pf-icon svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .pf-main-collection .pf-remove-allfilter {
+    display: block;
+    border: none;
+    color: #2B415A;
+    border-bottom: 1px solid #2B415A;
+    background: transparent;
+    line-height: 1.2;
+    padding: 0;
+    font-family: var(--font-futura);
+    font-size: 15px;
+    font-weight: 400;
+    cursor: pointer;
+  }
+
+  .pf-main-collection .pf-collection-products {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 19px;
+    transition: 300ms ease;
+  }
+
+  .pf-main-collection:has(pf-collection-filters.pf-loading) .pf-collection-products {
+    opacity: 0.75;
+    pointer-events: none;
+  }
+
+  .pf-main-collection .pf-collection-product {
+    max-width: 400px;
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border-radius: 33px;
+    padding: 16px 14px;
+    box-shadow: 0px 0px 50px 4px #0000000D;
+  }
+
+  .pf-main-collection .pf-colproduct-img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 5 / 4;
+  }
+
+  .pf-main-collection .pf-colproduct-img img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .pf-main-collection .pf-colproduct-body {
+    margin-top: 20px;
+    margin-bottom: 32px;
+  }
+
+  .pf-main-collection .pf-colproduct-title {
+    display: block;
+    color: #2B415A;
+    font-family: var(--font-unbounded);
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.25;
+  }
+
+  .pf-main-collection .pf-colproduct-summary {
+    margin-top: 11px;
+  }
+
+  .pf-main-collection .pf-colproduct-summary * {
+    font-family: var(--font-futura);
+    font-size: 16px;
+    line-height: 1;
+    font-weight: 400;
+    color: #2B415A;
+  }
+
+  .pf-main-collection .pf-colproduct-summary ul {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    list-style-type: disc;
+    padding-left: 20px;
+  }
+
+  .pf-main-collection .pf-colproduct-footer {
+    margin-top: auto;
+  }
+
+  .pf-main-collection .pf-colproduct-price {
+    font-family: var(--font-futura);
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1;
+    color: #2B415A;
+    margin-bottom: 11.5px;
+  }
+
+  .pf-main-collection .pf-colproduct-price span {
+    font-weight: 700;
+    font-size: 18px;
+  }
+
+  .pf-main-collection .pf-colproduct-btn {
+    display: block;
+    width: 100%;
+    text-align: center;
+    font-family: var(--font-futura-cond);
+    font-weight: 700;
+    font-size: 23px;
+    line-height: 1;
+    letter-spacing: 2.3px;
+    text-transform: uppercase;
+    color: #2B415A;
+    background: #DFE671;
+    padding: 17.5px 6px;
+    border-radius: 50px;
+  }
+
+  .pf-main-collection .pf-related-collection {
+    padding-top: 72px;
+  }
+
+  .pf-main-collection .pf-related-collection:nth-child(2) {
+    padding-top: 86px;
+  }
+
+  .pf-main-collection .pf-rcollection-title {
+    font-family: var(--font-unbounded);
+    font-weight: 500;
+    font-size: 32px;
+    line-height: 1;
+    text-align: center;
+    text-transform: uppercase;
+    color: #2B415A;
+    margin-bottom: 60px;
+  }
+
+  .pf-main-collection .pf-rcollection-products {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 19px;
+  }
+
+  .pf-main-collection .pf-collection-content:has(.pf-collection-empty) {
+    grid-column: 1 / -1;
+  }
+
+  .pf-main-collection .pf-collection-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+    padding-top: 24px;
+  }
+
+  .pf-main-collection .pf-empty-title {
+    font-family: var(--font-futura);
+    font-size: 24px;
+    line-height: 1.2;
+    color: #000;
+  }
+
+  .pf-main-collection .pf-empty-btn {
+    display: block;
+    padding: 7px 12px;
+    border: 1px solid #000;
+    font-family: var(--font-futura);
+    color: #000;
+    font-size: 15px;
+  }
+
+  .pf-main-collection .pf-cofilter-hide-show {
+    background: #EDEDC0;
+    padding: 26.5px 28px;
+    border-radius: 33px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 280px;
+    margin-bottom: 20px;
+  }
+
+  .pf-main-collection .pf-cofilter-hide-show .pf-cofilter-heading {
+    font-family: var(--font-futura-cond);
+    font-size: 23px;
+    font-weight: 700;
+    line-height: 1;
+    text-transform: uppercase;
+    letter-spacing: 2.3px;
+    color: #2B415A;
+  }
+
+  .pf-main-collection .pf-cofilter-hide-show .pf-cofilter-icon {
+    width: 18px;
+    height: 20px;
+    transition: all ease 350ms;
+  }
+
+  .pf-main-collection .pf-cofilter-hide-show .pf-cofilter-icon svg {
+    width: 100%;
+    height: 100%;
+    color: #2B415A;
+  }
+
+  .pf-main-collection .pf-cofilter-hide-show[data-active="false"] .pf-cofilter-icon {
+    transform: rotateX(180deg);
+  }
+
+  .pf-main-collection .pf-cofilter-hide-show[data-active="false"] .pf-cofilter-heading.hide,
+  .pf-main-collection .pf-cofilter-hide-show .pf-cofilter-heading.show{
+    display: none;
+  }
+
+  .pf-main-collection .pf-cofilter-hide-show[data-active="false"] .pf-cofilter-heading.show{
+    display: block;
+  }
+
+  .pf-main-collection .pf-cofilter-hide-show + .pf-collection-row{
+    transition-delay: 0ms;
+  }
+
+  .pf-main-collection .pf-cofilter-hide-show[data-active="false"] + .pf-collection-row{
+    grid-template-columns: 0px 1fr;
+    gap: 0px;
+    transition-delay: 350ms;
+  }
+
+  .pf-main-collection .pf-cofilter-hide-show + .pf-collection-row .pf-cofilter-wrapper{
+    min-width: 280px;
+    min-height: 390px;
+    transition: all ease 350ms;
+  }
+
+  @media screen and (min-width: 990px) {
+    .pf-main-collection .pf-cofilter-hide-show[data-active="false"] + .pf-collection-row .pf-cofilter-wrapper{
+      transition-delay: 350ms;
+      transform: translateX(-100%);
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
+
+
+  @media screen and (max-width: 1199px) {
+    .pf-main-collection .pf-collection-products {
+      {% comment %} grid-template-columns: 1fr 1fr; {% endcomment %}
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    }
+
+    .pf-main-collection .pf-rcollection-products {
+      grid-template-columns: 1fr 1fr 1fr;
+    }
+  }
+
+  @media screen and (max-width: 989px) {
+    .pf-main-collection {
+      padding-top: 0;
+      padding-bottom: 100px;
+    }
+
+    .pf-main-collection .pf-filter-toggle {
+      display: flex;
+    }
+
+    .pf-main-collection .pf-collection-row {
+      grid-template-columns: 1fr !important;
+    }
+
+    .pf-main-collection .pf-collection-products {
+      grid-template-columns: 1fr 1fr 1fr;
+    }
+
+    .pf-main-collection .pf-collection-heading {
+      font-size: 22px;
+      margin-bottom: 30px;
+    }
+
+    .pf-main-collection .pf-collection-activefilters {
+      gap: 8px;
+    }
+
+    .pf-main-collection .pf-collection-activefilters a {
+      font-size: 14px;
+    }
+
+    .pf-main-collection .pf-collection-products {
+      gap: 16px;
+    }
+
+    .pf-main-collection .pf-collection-product {
+      padding: 11px;
+      border-radius: 25px;
+    }
+
+    .pf-main-collection .pf-colproduct-body {
+      margin-top: 11px;
+      margin-bottom: 16px;
+    }
+
+    .pf-main-collection .pf-colproduct-summary {
+      margin-top: 6px;
+    }
+
+    .pf-main-collection .pf-colproduct-title,
+    .pf-main-collection .pf-colproduct-price,
+    .pf-main-collection .pf-colproduct-summary * {
+      font-size: 14px;
+    }
+
+    .pf-main-collection .pf-colproduct-price span {
+      font-size: 16px;
+    }
+
+    .pf-main-collection .pf-colproduct-btn {
+      font-size: 15px;
+      letter-spacing: 1px;
+      padding: 12px 4px;
+    }
+
+    .pf-main-collection .pf-related-collection {
+      padding-top: 48px;
+    }
+
+    .pf-main-collection .pf-rcollection-title {
+      font-size: 22px;
+      margin-bottom: 24px;
+    }
+
+    .pf-main-collection .pf-rcollection-products {
+      gap: 16px;
+    }
+
+    .pf-main-collection .pf-cofilter-hide-show{
+      display: none;
+    }
+  }
+
+  @media screen and (max-width: 700px) {
+    .pf-main-collection .pf-collection-products,
+    .pf-main-collection .pf-rcollection-products {
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    }
+  }
+
+  @media screen and (max-width: 480px) {
+    .pf-main-collection {
+      padding-bottom: 72px;
+    }
+
+    .pf-main-collection .pf-collection-products,
+    .pf-main-collection .pf-rcollection-products {
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 14px;
+    }
+
+    .pf-main-collection .pf-colproduct-btn {
+      padding: 9px 4px;
+    }
+  }
+</style>
+
+<section class="pf-main-collection">
+  <div class="pf-container">
+    <div class="pf-collection-top">
+      <button type="button" class="pf-filter-toggle">
+        <span class="pf-icon">
+          <svg width="18" height="20" viewBox="0 0 18 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12.0036 11.7935C11.9748 12.0488 11.6094 12.0533 11.5846 11.7981L11.3462 9.3135C11.225 8.05897 10.3618 7.02274 9.17121 6.70609L8.3714 6.49342C8.16455 6.43933 8.16673 6.13701 8.37502 6.07682L9.17913 5.84789C10.3762 5.50788 11.2617 4.45585 11.4073 3.19803L11.6979 0.707399C11.7267 0.452035 12.0921 0.447542 12.1169 0.702797L12.3553 3.18736C12.4765 4.44188 13.3397 5.47811 14.5303 5.79476L15.3301 6.00743C15.537 6.06152 15.5348 6.36384 15.3265 6.42403L14.5224 6.65296C13.3253 6.99297 12.4398 8.045 12.2942 9.30282L12.0044 11.7915L12.0036 11.7935Z" fill="#2B415A"/>
+            <path d="M5.04737 19.2673C5.0197 19.5127 4.66857 19.517 4.64474 19.2717L4.41567 16.8844C4.29921 15.679 3.4698 14.6833 2.32582 14.3791L1.55732 14.1747C1.35857 14.1228 1.36066 13.8323 1.5608 13.7744L2.33343 13.5545C3.48361 13.2278 4.33452 12.2169 4.47443 11.0083L4.75359 8.61519C4.78126 8.36983 5.13239 8.36551 5.15622 8.61077L5.38529 10.9981C5.50175 12.2035 6.33116 13.1992 7.47514 13.5034L8.24364 13.7078C8.44239 13.7597 8.4403 14.0502 8.24016 14.1081L7.46753 14.328C6.31735 14.6547 5.46644 15.6656 5.32653 16.8742L5.04811 19.2654L5.04737 19.2673Z" fill="#2B415A"/>
+            <path d="M0.431152 6.30621H17.1323" stroke="#2B415A" stroke-width="1.2"/>
+            <path d="M0.431152 13.9412H17.1323" stroke="#2B415A" stroke-width="1.2"/>
+          </svg>
+        </span>
+        <h2 class="pf-text">Filter and Sort</h2>
+      </button>
+      <h2 class="pf-collection-heading">{{ collection.title }}</h2>
+    </div>
+    <pf-cofilter-hide-show class="pf-cofilter-hide-show" data-active="true">
+      <h2 class="pf-cofilter-heading hide">Hide filters</h2>
+      <h2 class="pf-cofilter-heading show">Show filters</h2>
+      <span class="pf-cofilter-icon">
+        <svg
+          class="icon icon-filter"
+          width="9"
+          height="6"
+          viewBox="0 0 9 6"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path d="M7.94922 1.13738L4.53349 4.55328L1.11759 1.13738" stroke="currentColor" stroke-width="1.90467" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+      </span>
+    </pf-cofilter-hide-show>
+    <div class="pf-collection-row">
+      {% render 'pf-collection-filters' %}
+      <div class="pf-collection-content">
+        <div class="pf-collection-header">
+          <div class="pf-collection-activefilters">
+            {%- for filter in collection.filters -%}
+              {%- for value in filter.active_values -%}
+                <a href="{{ value.url_to_remove }}" class="pf-filters-active">
+                  <span class="pf-label">{{ filter.label }}</span>: {{ value.label }}
+                  <span class="pf-icon">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M12.5 3.5L3.5 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                      <path d="M12.5 12.5L3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                    </svg>
+                  </span>
+                </a>
+              {%- endfor -%}
+            {%- endfor -%}
+            <button class="pf-remove-allfilter" type="button">Clear all</button>
+          </div>
+        </div>
+        <div class="pf-collection-products">
+          {% for product in collection.products %}
+            {% render 'pf-collection-product', product: product %}
+          {% endfor %}
+        </div>
+        {% if collection.products_count == 0 %}
+          <div class="pf-collection-empty">
+            <h3 class="pf-empty-title">No products found</h3>
+            <a href="{{ routes.all_products_collection_url }}" class="pf-empty-btn">View all products</a>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+
+    {% for related_collection in collection.metafields.custom.related_collections.value %}
+      {% render 'pf-related-collection', rel_collection: related_collection %}
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection",
+  "settings": [],
+  "blocks": [],
+  "presets": [
+    {
+      "name": "Collection"
+    }
+  ]
+}
+{% endschema %}

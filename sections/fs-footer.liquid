@@ -1,0 +1,208 @@
+<!-- footer-start -->
+<footer class="fs-footer">
+  <div class="container">
+    <div class="row">
+      <div class="col-12 col-md-3 col-lg-5">
+        {% if section.settings.footer_logo != blank %}
+          <a href="/" class="logo">
+            {% render 'lazy-img', image: section.settings.footer_logo, size: 'master', no_preview: true %}
+          </a>
+        {% endif %}
+      </div>
+
+      <div class="col-12 col-md-3 col-lg-2">
+        <div class="link_box">
+          <h2 class="link_title">SITEMAP</h2>
+
+          {% if section.settings.sitemap_links != blank %}
+            <ul class="links">
+              {% for link in linklists[section.settings.sitemap_links].links %}
+                <li>
+                  <a href="{{ link.url }}">{{ link.title }}</a>
+                </li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+
+          <ul class="social_links d-none d-md-flex">
+            {% if section.settings.social_instagram != blank %}
+              <li>
+                <a href="{{ section.settings.social_instagram }}" target="_blank">
+                  <div class="icon_box">
+                    {% render 'icon-instagram' %}
+                  </div>
+                </a>
+              </li>
+            {% endif %}
+            {% if section.settings.cart_url != blank %}
+              <li>
+                <a href="{{ section.settings.cart_url }}" target="_blank">
+                  <div class="icon_box">
+                    {% render 'icon-cart' %}
+                  </div>
+                </a>
+              </li>
+            {% endif %}
+          </ul>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-3 col-lg-3">
+        <div class="link_box contact_box">
+          <h2 class="link_title">Contact</h2>
+
+          <ul class="links">
+            {% if section.settings.contact_email != blank %}
+              <li class="email">
+                <a href="mailto:{{ section.settings.contact_email }}">{{ section.settings.contact_email }}</a>
+              </li>
+            {% endif %}
+            {% if section.settings.contact_phone != blank %}
+              <li class="phone">
+                <a href="tel:{{ section.settings.contact_phone }}">{{ section.settings.contact_phone }}</a>
+              </li>
+            {% endif %}
+          </ul>
+
+          {% if section.settings.contact_hours != blank %}
+            <h2 class="link_title">Hours</h2>
+            <div class="rte text">
+              {{ section.settings.contact_hours }}
+            </div>
+          {% endif %}
+
+          <ul class="social_links d-flex d-md-none">
+            {% if section.settings.social_instagram != blank %}
+              <li>
+                <a href="{{ section.settings.social_instagram }}" target="_blank">
+                  <div class="icon_box">
+                    {% render 'icon-instagram' %}
+                  </div>
+                </a>
+              </li>
+            {% endif %}
+            {% if section.settings.cart_url != blank %}
+              <li>
+                <a href="{{ section.settings.cart_url }}" target="_blank">
+                  <div class="icon_box pf-cart">
+                    {% render 'icon-cart' %}
+                  </div>
+                </a>
+              </li>
+            {% endif %}
+          </ul>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-3 col-lg-2">
+        <div class="link_box location_box">
+          <h2 class="link_title">Offices</h2>
+          {% if section.settings.office_location != blank %}
+            <ul class="links">
+              <li>
+                <a href="#">{{ section.settings.office_location }}</a>
+              </li>
+            </ul>
+          {% endif %}
+
+          {% if section.settings.warehouse_locations != blank %}
+            <h2 class="link_title">Warehouses</h2>
+            <div class="rte text">
+              {{ section.settings.warehouse_locations }}
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom_content">
+    <div class="rte text">
+      {{ section.settings.footer_copyright }}
+    </div>
+  </div>
+</footer>
+<!-- footer-end -->
+
+{% schema %}
+{
+  "name": "FS Footer",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "footer_logo",
+      "label": "Footer Logo"
+    },
+    {
+      "type": "header",
+      "content": "Sitemap"
+    },
+    {
+      "type": "link_list",
+      "id": "sitemap_links",
+      "label": "Sitemap Links"
+    },
+    {
+      "type": "header",
+      "content": "Contact Information"
+    },
+    {
+      "type": "text",
+      "id": "contact_email",
+      "label": "Email"
+    },
+    {
+      "type": "text",
+      "id": "contact_phone",
+      "label": "Phone"
+    },
+    {
+      "type": "richtext",
+      "id": "contact_hours",
+      "label": "Hours"
+    },
+    {
+      "type": "header",
+      "content": "Social Links"
+    },
+    {
+      "type": "url",
+      "id": "social_instagram",
+      "label": "Instagram URL"
+    },
+    {
+      "type": "url",
+      "id": "cart_url",
+      "label": "Cart URL"
+    },
+    {
+      "type": "header",
+      "content": "Location"
+    },
+    {
+      "type": "text",
+      "id": "office_location",
+      "label": "Office Location"
+    },
+    {
+      "type": "richtext",
+      "id": "warehouse_locations",
+      "label": "Warehouse Locations"
+    },
+    {
+      "type": "header",
+      "content": "Bottom Text"
+    },
+    {
+      "type": "richtext",
+      "id": "footer_copyright",
+      "label": "Copyright Text"
+    }
+  ],
+  "presets": [
+    {
+      "name": "FS Footer"
+    }
+  ]
+}
+{% endschema %}

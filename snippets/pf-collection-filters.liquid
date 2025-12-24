@@ -1,0 +1,391 @@
+<style>
+  .pf-main-collection .pf-collection-filters {
+    width: 100%;
+    max-width: 360px;
+  }
+
+  .pf-collection-filters:not(:has(.pf-cofilter-accordion)) {
+    display: none;
+  }
+
+  .pf-main-collection pf-collection-filters {
+    display: block;
+    position: relative;
+  }
+
+  .pf-main-collection pf-collection-filters.pf-loading {
+    opacity: 0.7;
+    pointer-events: none;
+  }
+
+  .pf-collection-filters .pf-cofilter-wrapper {
+    background: #EDEDC0;
+    padding: 26.5px 28px 92px;
+    border-radius: 33px;
+    position: relative;
+  }
+
+  .pf-main-collection pf-collection-filters.pf-loading .pf-cofilter-wrapper::after {
+    content: "";
+    position: absolute;
+    top: calc(50% - 12px);
+    left: calc(50% - 12px);
+    width: 24px;
+    height: 24px;
+    border: 3px solid #ccc;
+    border-top-color: black;
+    border-radius: 50%;
+    animation: pf_filter_spin 0.6s linear infinite;
+  }
+
+  @keyframes pf_filter_spin {
+    to { transform: rotate(360deg); }
+  }
+
+  .pf-collection-filters .pf-cofilter-head {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 11.4px;
+  }
+
+  .pf-collection-filters .pf-cofilter-icon {
+    width: 18px;
+    height: 20px;
+  }
+
+  .pf-collection-filters .pf-cofilter-icon svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .pf-collection-filters .pf-cofilter-heading {
+    font-family: var(--font-futura-cond);
+    font-size: 23px;
+    font-weight: 700;
+    line-height: 1;
+    text-transform: uppercase;
+    letter-spacing: 2.3px;
+    color: #2B415A;
+  }
+
+  .pf-collection-filters .pf-cofilter-main {
+    margin-top: 4px;
+  }
+
+  .pf-collection-filters .pf-cofilter-accordion {
+    display: block;
+    border-bottom: 1px solid #2B415A;
+    padding-top: 8px;
+    padding-bottom: 10px;
+  }
+
+  .pf-collection-filters .pf-accordion-header {
+    padding-top: 6px;
+    padding-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+  }
+
+  .pf-collection-filters .pf-accordion-header * {
+    cursor: inherit;
+  }
+
+  .pf-collection-filters .pf-accordion-label {
+    font-family: var(--font-unbounded);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.25;
+    text-transform: capitalize;
+    color: #2B415A;
+  }
+
+  .pf-collection-filters .pf-accordion-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 16px;
+    height: 16px;
+    margin-top: 6px;
+    transition: 300ms ease;
+  }
+
+  .pf-collection-filters .pf-cofilter-accordion[data-active] .pf-accordion-icon {
+    transform: rotate(180deg);
+  }
+
+  .pf-collection-filters .pf-accordion-icon svg {
+    width: 7px;
+    height: 7px;
+  }
+
+  .pf-collection-filters .pf-accordion-body {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: 300ms ease;
+  }
+
+  .pf-collection-filters .pf-cofilter-accordion[data-active] .pf-accordion-body {
+    grid-template-rows: 1fr;
+  }
+
+  .pf-collection-filters .pf-accordion-content {
+    min-height: 0;
+    overflow: hidden;
+    transition: 300ms ease;
+  }
+
+  .pf-collection-filters .pf-cofilter-accordion[data-active] .pf-accordion-content {
+    min-height: 100%;
+  }
+
+  .pf-collection-filters .pf-cofilteroptions-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .pf-collection-filters .pf-cofilteroptions-item {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+  }
+
+  .pf-collection-filters .pf-cofilteroptions-item * {
+    cursor: pointer;
+  }
+
+  .pf-collection-filters .pf-cofilteroptions-item input {
+    appearance: none;
+    display: block;
+    width: 8px;
+    height: 8px;
+    margin: 0;
+    background: #2B415A;
+    opacity: .25;
+  }
+
+  .pf-collection-filters .pf-cofilteroptions-item input:checked {
+    opacity: 1;
+  }
+
+  .pf-collection-filters .pf-cofilteroptions-item label {
+    font-family: var(--font-futura);
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 1;
+    color: #2B415A;
+  }
+
+  .pf-collection-filters .pf-cofilteroptions-price {
+    padding-bottom: 4px;
+  }
+
+  .pf-collection-filters .pf-pricerange-track {
+    display: none;
+  }
+
+  .pf-collection-filters .pf-pricerange-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .pf-collection-filters .pf-pricerange-item {
+    background: #fff;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    border-radius: 5px;
+  }
+
+  .pf-collection-filters .pf-pricerange-icon {
+    display: block;
+    width: 30px;
+    color: #777;
+    font-family: var(--font-futura);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1;
+    text-align: center;
+  }
+
+  .pf-collection-filters .pf-pricerange-input {
+    display: block;
+    width: 100%;
+    padding: 12px 4px;
+    font-family: var(--font-futura);
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1;
+    text-align: center;
+    border: none;
+    outline: none;
+    box-shadow: none;
+    cursor: text;
+  }
+
+  .pf-collection-filters .pf-pricerange-input[type="number"]::-webkit-outer-spin-button,
+  .pf-collection-filters .pf-pricerange-input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  .pf-collection-filters .pf-pricerange-label {
+    display: block;
+    width: 34px;
+    color: #777;
+    font-family: var(--font-futura);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1;
+    text-align: center;
+    letter-spacing: 0;
+  }
+
+  @media screen and (max-width: 989px) {
+    .pf-main-collection .pf-collection-filters {
+      position: fixed;
+      top: 0;
+      right: 0;
+      z-index: 999;
+      width: 100%;
+      max-width: 100%;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.3);
+      opacity: 0;
+      visibility: hidden;
+      transition: 300ms ease;
+    }
+
+    .pf-collection-filters:has(pf-collection-filters[filter-open="true"]) {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .pf-collection-filters pf-collection-filters {
+      height: 100%;
+    }
+
+    .pf-main-collection pf-collection-filters.pf-loading {
+      opacity: 1;
+    }
+
+    .pf-main-collection pf-collection-filters.pf-loading .pf-cofilter-wrapper > * {
+      opacity: 0.6 !important;
+    }
+
+    .pf-collection-filters .pf-cofilter-wrapper {
+      width: calc(100% - 40px);
+      max-width: 360px;
+      margin-left: auto;
+      border-radius: 0;
+      height: 100%;
+      background: #fff;
+      padding: 0;
+      overflow-y: auto;
+      transform: translateX(100%);
+      transition: 300ms ease;
+    }
+
+    .pf-collection-filters pf-collection-filters[filter-open="true"] .pf-cofilter-wrapper {
+      transform: translateX(0%);
+    }
+
+    .pf-collection-filters .pf-cofilter-head {
+      border-bottom: 1px solid #ddd;
+      padding: 16px 20px;
+      justify-content: flex-start;
+    }
+
+    .pf-collection-filters .pf-cofilter-list {
+      padding: 20px;
+    }
+  }
+</style>
+
+<div class="pf-collection-filters">
+  <pf-collection-filters
+    data-section-id="{{ section.id }}"
+  >
+    <div class="pf-cofilter-wrapper">
+      <div class="pf-cofilter-head">
+        <span class="pf-cofilter-icon">
+          <svg width="18" height="20" viewBox="0 0 18 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12.0036 11.7935C11.9748 12.0488 11.6094 12.0533 11.5846 11.7981L11.3462 9.3135C11.225 8.05897 10.3618 7.02274 9.17121 6.70609L8.3714 6.49342C8.16455 6.43933 8.16673 6.13701 8.37502 6.07682L9.17913 5.84789C10.3762 5.50788 11.2617 4.45585 11.4073 3.19803L11.6979 0.707399C11.7267 0.452035 12.0921 0.447542 12.1169 0.702797L12.3553 3.18736C12.4765 4.44188 13.3397 5.47811 14.5303 5.79476L15.3301 6.00743C15.537 6.06152 15.5348 6.36384 15.3265 6.42403L14.5224 6.65296C13.3253 6.99297 12.4398 8.045 12.2942 9.30282L12.0044 11.7915L12.0036 11.7935Z" fill="#2B415A"/>
+            <path d="M5.04737 19.2673C5.0197 19.5127 4.66857 19.517 4.64474 19.2717L4.41567 16.8844C4.29921 15.679 3.4698 14.6833 2.32582 14.3791L1.55732 14.1747C1.35857 14.1228 1.36066 13.8323 1.5608 13.7744L2.33343 13.5545C3.48361 13.2278 4.33452 12.2169 4.47443 11.0083L4.75359 8.61519C4.78126 8.36983 5.13239 8.36551 5.15622 8.61077L5.38529 10.9981C5.50175 12.2035 6.33116 13.1992 7.47514 13.5034L8.24364 13.7078C8.44239 13.7597 8.4403 14.0502 8.24016 14.1081L7.46753 14.328C6.31735 14.6547 5.46644 15.6656 5.32653 16.8742L5.04811 19.2654L5.04737 19.2673Z" fill="#2B415A"/>
+            <path d="M0.431152 6.30621H17.1323" stroke="#2B415A" stroke-width="1.2"/>
+            <path d="M0.431152 13.9412H17.1323" stroke="#2B415A" stroke-width="1.2"/>
+          </svg>
+        </span>
+        <h2 class="pf-cofilter-heading">Filter and Sort</h2>
+      </div>
+
+      <div class="pf-cofilter-main">
+        <div class="pf-cofilter-list">
+          {% for filter in collection.filters %}
+            <pf-filter-accordion
+              class="pf-cofilter-accordion"
+              data-key="{{ filter.label | downcase | escape }}"
+            >
+              <div class="pf-accordion-header" data-toggle>
+                <h3 class="pf-accordion-label">{{ filter.label }}</h3>
+                <span class="pf-accordion-icon">
+                  <svg width="7" height="5" viewBox="0 0 7 5" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M6.55957 0.353577L3.45623 3.45648L0.353326 0.353576" stroke="#2B415A"/>
+                  </svg>
+                </span>
+              </div>
+              <div class="pf-accordion-body">
+                <div class="pf-accordion-content">
+                  <div class="pf-cofilter-options">
+                    {% if filter.type == 'list' or filter.type == 'boolean' %}
+                      <div class="pf-cofilteroptions-list">
+                        {% for value in filter.values %}
+                          <div class="pf-cofilteroptions-item">
+                            <input
+                              type="checkbox"
+                              {% if value.active %}
+                                checked
+                              {% endif %}
+                              id="{{ filter.label | handle }}-{{ value.value | handle }}"
+                              name="{{ filter.label | handle }}"
+                              value="{{ value.value | handle }}"
+                              data-add-url="{{ value.url_to_add }}"
+                              data-remove-url="{{ value.url_to_remove }}"
+                            >
+                            <label
+                              for="{{ filter.label | handle }}-{{ value.value | handle }}"
+                              {% if value.swatch.color %}
+                                style="--bg-style: {{ value.swatch.color }}"
+                                class="pf-is-swatch"
+                              {% elsif value.swatch.image %}
+                                style="--bg-style: url({{ value.swatch.image | image_url: width: 100 }})"
+                                class="pf-is-swatch"
+                              {% else %}
+                                class="pf-not-swatch"
+                              {% endif %}
+                            >
+                              <span>{{ value.label }}</span>
+                            </label>
+                          </div>
+                        {% endfor %}
+                      </div>
+                    {% else %}
+                      {% render 'pf-filter-pricerange', filter: filter %}
+                    {% endif %}
+                  </div>
+                </div>
+              </div>
+            </pf-filter-accordion>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </pf-collection-filters>
+</div>

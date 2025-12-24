@@ -1,0 +1,159 @@
+<style>
+  .fs_featured_categories_section-{{ section.id }} {
+    padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px;
+  }
+
+  @media only screen and (max-width: 768px) {
+    .fs_featured_categories_section-{{ section.id }} {
+      padding: {{ section.settings.padding_top_mb }}px 0 {{ section.settings.padding_bottom_mb }}px;
+    }
+  }
+</style>
+
+<!-- fs-featured-categories.liquid -->
+<section class="fs_featured_categories_section fs_featured_categories_section-{{ section.id }}">
+  <div class="container">
+    <div class="top_content">
+      <h2 class="fs_heading">{{ section.settings.heading }}</h2>
+
+      <fs-category-slider class="fs_featured_categories_slider">
+        <div class="swiper">
+          <div class="swiper-wrapper">
+            {% for collection in section.settings.collection_list %}
+              <a href="{{ collection.url }}" class="swiper-slide">
+                <div class="fs_category_card">
+                  <div class="head">
+                    {% render 'lazy-img', image: collection.featured_image, size: 'master' %}
+                  </div>
+                  <div class="body">
+                    <h2 class="fs_title">{{ collection.title }}</h2>
+                  </div>
+                </div>
+              </a>
+            {% endfor %}
+          </div>
+        </div>
+        <div class="swiper-button-prev">
+          <div class="icon_box">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22" fill="none">
+              <path d="M21.4017 21.9606C17.7414 11.4977 18.0421 9.71865 21.4017 -2.8065e-06L4.93805e-05 10.9393L21.4017 21.9606Z" fill="#2B415A"/>
+            </svg>
+          </div>
+        </div>
+        <div class="swiper-button-next">
+          <div class="icon_box">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22" fill="none">
+              <path d="M21.4017 21.9606C17.7414 11.4977 18.0421 9.71865 21.4017 -2.8065e-06L4.93805e-05 10.9393L21.4017 21.9606Z" fill="#2B415A"/>
+            </svg>
+          </div>
+        </div>
+      </fs-category-slider>
+    </div>
+
+    <div class="bottom_content">
+      <h2 class="fs_title">{{ section.settings.bottom_title }}</h2>
+      <div class="rte text">
+        {{ section.settings.bottom_text }}
+      </div>
+
+      {% if section.settings.bottom_button_label != blank %}
+        <a href="{{ section.settings.bottom_button_link }}" class="button_one">
+          {{ section.settings.bottom_button_label }}
+        </a>
+      {% endif %}
+    </div>
+    <div class="bottom_content_shadow"></div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "FS Featured Categories",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Top Heading",
+      "default": "Browse Popular Packaging Categories"
+    },
+    {
+      "type": "collection_list",
+      "id": "collection_list",
+      "label": "Collections",
+      "limit": 8
+    },
+    {
+      "type": "inline_richtext",
+      "id": "bottom_title",
+      "label": "Bottom Title",
+      "default": "Get Sustainable Cannabis Packaging That Performs"
+    },
+    {
+      "type": "richtext",
+      "id": "bottom_text",
+      "label": "Bottom Text",
+      "default": "<p>Try our products and see why clients are raving about the Starship difference.</p>"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "bottom_button_label",
+      "label": "Bottom Button Label",
+      "default": "GET A QUOTE & SAMPLES"
+    },
+    {
+      "type": "url",
+      "id": "bottom_button_link",
+      "label": "Bottom Button Link"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 400,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 400,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mb",
+      "min": 0,
+      "max": 400,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding top mobile",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mb",
+      "min": 0,
+      "max": 400,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding bottom mobile",
+      "default": 60
+    }
+  ],
+  "presets": [
+    {
+      "name": "FS Featured Categories"
+    }
+  ]
+}
+{% endschema %}

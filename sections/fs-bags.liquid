@@ -1,0 +1,144 @@
+<style>
+  .fs_bags_section-{{ section.id }} {
+    padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px;
+  }
+
+  @media only screen and (max-width: 768px) {
+    .fs_bags_section-{{ section.id }} {
+      padding: {{ section.settings.padding_top_mb }}px 0 {{ section.settings.padding_bottom_mb }}px;
+    }
+  }
+</style>
+
+<!-- fs_bags section start -->
+<section
+  class="fs_bags_section fs_bags_section-{{ section.id }}"
+>
+  <div class="container">
+    <h2 class="fs_heading">{{ section.settings.heading }}</h2>
+
+    <div class="row">
+      {% for block in section.blocks %}
+        <div class="col-12 col-md-3">
+          <div class="bag_card">
+            <div class="head">
+              {% render 'lazy-img', image: block.settings.image, size: 'master', full: true %}
+            </div>
+
+            <div class="body">
+              {% if block.settings.title != blank %}
+                {% if block.settings.url != blank %}
+                  <a href="{{ block.settings.url }}" class="fs_title">
+                    {{ block.settings.title }}
+                  </a>
+                {% else %}
+                  <h3 class="fs_title">{{ block.settings.title }}</h3>
+                {% endif %}
+              {% endif %}
+
+              {% if block.settings.subtitle != blank %}
+                <h2 class="fs_subtitle">{{ block.settings.subtitle }}</h2>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+<!-- fs_bags section end -->
+
+{% schema %}
+{
+  "name": "FS Bags",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Mylar Bags"
+    },
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 400,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 400,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mb",
+      "min": 0,
+      "max": 400,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding top mobile",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mb",
+      "min": 0,
+      "max": 400,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding bottom mobile",
+      "default": 60
+    }
+  ],
+  "blocks": [
+    {
+      "type": "bag_card",
+      "name": "Bag Card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Bag Image"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "title",
+          "label": "Title",
+          "default": "1 Gram Post-Consumer Recycled Mylar Bag Custom Printed"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "subtitle",
+          "label": "Subtitle",
+          "default": "Made with 40%+ PCR Material"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Bag Link"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    {
+      "name": "FS Bags",
+      "blocks": [{ "type": "bag_card" }, { "type": "bag_card" }, { "type": "bag_card" }, { "type": "bag_card" }]
+    }
+  ]
+}
+{% endschema %}
